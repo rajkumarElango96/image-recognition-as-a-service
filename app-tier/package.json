@@ -1,0 +1,13 @@
+{
+  "name": "iras-app-tier",
+  "version": "1.0.0",
+  "description": "App tier for Image Recognition as a Service — polls SQS, runs classifier, self-terminates",
+  "main": "appTier.js",
+  "scripts": {
+    "start": "node appTier.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@aws-sdk/client-sqs": "^3.0.0"
+  }
+}

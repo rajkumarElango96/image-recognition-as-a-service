@@ -1,0 +1,11 @@
+# Config files — contain real credentials, never commit
+**/config.js
+
+# Dependencies
+**/node_modules/
+
+# Temp files created during image processing
+**/tmp/
+
+# Logs
+*.log
