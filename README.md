@@ -8,43 +8,9 @@ A cloud-native, horizontally auto-scaling image classification system built on A
 
 ## Architecture
 
-```
-                        ┌──────────────────────────────────────────────┐
-                        │              Web Tier  (EC2)                  │
-  Client                │                                              │
-  POST /                │  ┌─────────────────┐   ┌──────────────────┐ │
-  multipart image  ───► │  │  HTTP Server    │   │  Output Poller   │ │
-                        │  │  node:http      │   │  (async loop)    │ │
-                        │  └────────┬────────┘   └────────▲─────────┘ │
-                        │           │ upload               │ resolve   │
-                        │           ▼                      │ Promise   │
-                        │     S3 Input Bucket        SQS Output Queue  │
-                        │           │                      ▲           │
-                        │           │ enqueue job          │ result    │
-                        │           ▼                      │           │
-                        │     SQS Input Queue              │           │
-                        │                                              │
-                        │  ┌─────────────────┐                        │
-                        │  │  controller.js  │ setInterval 5s         │
-                        │  │  Autoscaler     │ queue depth            │
-                        │  └────────┬────────┘ > instances            │
-                        └───────────┼──────────────────────────────────┘
-                                    │ RunInstances
-                                    ▼
-                        ┌──────────────────────────────────────────────┐
-                        │        App Tier  (auto-scaled EC2)           │
-                        │                                              │
-                        │  appTier.js                                  │
-                        │   1. Poll SQS input queue                    │
-                        │   2. Download image from S3                  │
-                        │   3. python3 image_classification.py         │
-                        │      └─► AWS Rekognition DetectLabels        │
-                        │   4. Upload result to S3 output bucket       │
-                        │   5. Push result to SQS output queue         │
-                        │   6. Delete job from input queue             │
-                        │   7. Self-terminate after N idle polls       │
-                        └──────────────────────────────────────────────┘
-```
+<img width="687" height="192" alt="image" src="https://github.com/user-attachments/assets/40cfc654-9781-4653-a3ed-75a072a1327d" />
+
+<img width="740" height="294" alt="image" src="https://github.com/user-attachments/assets/4d9e20e3-204e-44c5-9259-5434351706a5" />
 
 ---
 
